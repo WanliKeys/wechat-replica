@@ -1,0 +1,5 @@
+{
+  "name": "WeChat Replica",
+  "description": "A high-fidelity replica of the WeChat (Weixin) mobile interface featuring Chats, Contacts, Discover, and Profile tabs.",
+  "requestFramePermissions": []
+}

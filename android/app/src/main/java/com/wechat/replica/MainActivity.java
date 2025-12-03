@@ -1,0 +1,5 @@
+package com.wechat.replica;
+
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {}
