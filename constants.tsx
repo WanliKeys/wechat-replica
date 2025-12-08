@@ -108,121 +108,38 @@ export const Icons = {
   
   // Discover Icons
   Moments: () => (
-    <div className="w-6 h-6 flex items-center justify-center">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <g transform="rotate(-45 12 12)">
-           {/* Blue - Top (After rotation) */}
-           <path d="M12 2.5 A9.5 9.5 0 0 1 21.5 12" stroke="#10AEFF" strokeWidth="2.5" strokeLinecap="round" />
-           {/* Red - Right */}
-           <path d="M21.5 12 A9.5 9.5 0 0 1 12 21.5" stroke="#FA5151" strokeWidth="2.5" strokeLinecap="round" />
-           {/* Yellow - Bottom */}
-           <path d="M12 21.5 A9.5 9.5 0 0 1 2.5 12" stroke="#F7C325" strokeWidth="2.5" strokeLinecap="round" />
-           {/* Green - Left */}
-           <path d="M2.5 12 A9.5 9.5 0 0 1 12 2.5" stroke="#07C160" strokeWidth="2.5" strokeLinecap="round" />
-        </g>
-      </svg>
-    </div>
+    <img src="/icons/发现/朋友圈.png" alt="朋友圈" className="w-6 h-6" />
   ),
   Channels: () => (
-    <div className="w-6 h-6 flex items-center justify-center">
-      {/* Orange Infinity/Butterfly Symbol */}
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 12C9.5 15.5 5.5 15.5 4 13.5C2.5 11.5 4 8.5 6 7.5C8 6.5 11 9 12 12ZM12 12C14.5 8.5 18.5 8.5 20 10.5C21.5 12.5 20 15.5 18 16.5C16 17.5 13 15 12 12Z" stroke="#FA9D3B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      </svg>
-    </div>
+    <img src="/icons/发现/视频号.png" alt="视频号" className="w-6 h-6" />
   ),
   Live: () => (
-    <div className="w-6 h-6 flex items-center justify-center">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-         <circle cx="12" cy="12" r="9" stroke="#FA5151" strokeWidth="1.5"/>
-         <circle cx="12" cy="12" r="4.5" fill="#FA5151" />
-      </svg>
-    </div>
+    <img src="/icons/发现/直播.png" alt="直播" className="w-6 h-6" />
   ),
   Scan: () => (
-    <div className="w-6 h-6 flex items-center justify-center">
-      {/* Blue Viewfinder/QR Frame */}
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M3 8V5a2 2 0 0 1 2-2h3 M16 3h3a2 2 0 0 1 2 2v3 M21 16v3a2 2 0 0 1-2 2h-3 M8 21H5a2 2 0 0 1-2-2v-3" stroke="#10AEFF" strokeWidth="2" strokeLinecap="round"/>
-        <path d="M3 12h18" stroke="#10AEFF" strokeWidth="1" strokeOpacity="0.3"/>
-      </svg>
-    </div>
+    <img src="/icons/发现/扫一扫.png" alt="扫一扫" className="w-6 h-6" />
   ),
   Listen: () => (
-    <div className="w-6 h-6 flex items-center justify-center">
-      {/* Red Single Music Note */}
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 19C10.3431 19 9 17.6569 9 16C9 14.3431 10.3431 13 12 13C13.6569 13 15 14.3431 15 16V5L15 4L9 6" stroke="#FA5151" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M15 5L19 4V7" stroke="#FA5151" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      </svg>
-    </div>
+    <img src="/icons/发现/听一听.png" alt="听一听" className="w-6 h-6" />
   ),
   Look: () => (
-    <div className="w-6 h-6 flex items-center justify-center">
-       {/* Yellow 8-Pointed Star/Flower */}
-       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F7C325" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-         <path d="M12 2l2.4 5.2L19 9l-4 4.8 1.4 6.2L12 17l-4.4 3L9 13.8 5 9l4.6-1.8L12 2z"/>
-       </svg>
-    </div>
+    <img src="/icons/发现/看一看.png" alt="看一看" className="w-6 h-6" />
   ),
   SearchIconColor: () => (
-    <div className="w-6 h-6 flex items-center justify-center">
-        {/* Red Search Logo with Stylized Spark */}
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-           <path d="M10.5 17C14.0899 17 17 14.0899 17 10.5C17 6.91015 14.0899 4 10.5 4C6.91015 4 4 6.91015 4 10.5C4 14.0899 6.91015 17 10.5 17Z" stroke="#FA5151" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-           <path d="M15.5 15.5L20 20" stroke="#FA5151" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-           <path d="M11 6C13.5 6 15 7.5 15 7.5" stroke="#FA5151" strokeWidth="1.5" strokeLinecap="round"/>
-        </svg>
-    </div>
+    <img src="/icons/发现/搜一搜.png" alt="搜一搜" className="w-6 h-6" />
   ),
   Nearby: () => (
-    <div className="w-6 h-6 flex items-center justify-center">
-       {/* Blue Person Signal Icon */}
-       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10AEFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-         <circle cx="12" cy="12" r="2.5" />
-         <path d="M12 16c-3 0-5 1.5-5 3v1h10v-1c0-1.5-2-3-5-3z" fill="none" />
-         <path d="M8 8c-1-1-2-1-3 0" opacity="0.8"/>
-         <path d="M16 8c1-1 2-1 3 0" opacity="0.8"/>
-         <path d="M5.5 5.5c-1.5-1.5-3-1.5-4.5 0" opacity="0.6"/>
-         <path d="M18.5 5.5c1.5-1.5 3-1.5 4.5 0" opacity="0.6"/>
-       </svg>
-    </div>
+    <img src="/icons/发现/附近.png" alt="附近" className="w-6 h-6" />
   ),
   Game: () => (
-     <div className="w-6 h-6 flex items-center justify-center">
-        {/* Multicolor Diamond */}
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-             {/* Diamond rotated 45deg, composed of 4 strokes */}
-             <g transform="rotate(45 12 12)">
-               {/* Top-Left: Red */}
-               <path d="M4 12 L12 4" stroke="#FA5151" strokeWidth="2" strokeLinecap="round" />
-               {/* Top-Right: Blue */}
-               <path d="M12 4 L20 12" stroke="#10AEFF" strokeWidth="2" strokeLinecap="round" />
-               {/* Bottom-Right: Green */}
-               <path d="M20 12 L12 20" stroke="#07C160" strokeWidth="2" strokeLinecap="round" />
-               {/* Bottom-Left: Yellow */}
-               <path d="M12 20 L4 12" stroke="#F7C325" strokeWidth="2" strokeLinecap="round" />
-               
-               {/* Inner decorative cross or star (optional, keeping clean hollow diamond) */}
-             </g>
-        </svg>
-     </div>
+    <img src="/icons/发现/游戏.png" alt="游戏" className="w-6 h-6" />
   ),
   MiniProgram: () => (
-    <div className="w-6 h-6 flex items-center justify-center">
-       {/* Purple S Link in Circle */}
-       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-         <circle cx="12" cy="12" r="10" stroke="#7D55C7" strokeWidth="2"/>
-         <path d="M9 11C9 9.5 10 8.5 11.5 8.5H12.5C14 8.5 15 9.5 15 11C15 12 14.5 12.5 13.5 13L10.5 14.5C9.5 15 9 15.5 9 16.5C9 18 10 19 11.5 19H12.5C14 19 15 18 15 16.5" stroke="#7D55C7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-       </svg>
-    </div>
+    <img src="/icons/发现/小程序.png" alt="小程序" className="w-6 h-6" />
   ),
   // Me Icons
   Service: () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-       <path d="M21 12C21 16.9706 16.9706 21 12 21C10.3 21 8.8 20.5 7.5 19.8L3 21L4.5 17C3.5 15.6 3 13.9 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#07C160" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-       <path d="M8 12L11 15L16 9" stroke="#07C160" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    <img src="/icons/我/服务.png" alt="服务" className="w-6 h-6" />
   ),
   Pay: () => (
      <svg width="24" height="24" viewBox="0 0 24 24" fill="#07C160">
@@ -231,28 +148,13 @@ export const Icons = {
      </svg>
   ),
   Favorites: () => (
-     <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        {/* Left Face - Yellow */}
-        <path d="M12 12L4 8V16L12 20V12Z" stroke="#F7C325" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        {/* Right Face - Red */}
-        <path d="M12 12L20 8V16L12 20V12Z" stroke="#FA5151" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        {/* Top Face - Blue */}
-        <path d="M12 4L20 8L12 12L4 8L12 4Z" stroke="#10AEFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-     </svg>
+    <img src="/icons/我/收藏.png" alt="收藏" className="w-6 h-6" />
   ),
   Emoji: () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="12" cy="12" r="10" stroke="#F7C325" strokeWidth="2"/>
-      <circle cx="9" cy="9" r="1.5" fill="#F7C325"/>
-      <circle cx="15" cy="9" r="1.5" fill="#F7C325"/>
-      <path d="M7 13.5C7 13.5 9.5 17 12 17C14.5 17 17 13.5 17 13.5" stroke="#F7C325" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    <img src="/icons/我/表情.png" alt="表情" className="w-6 h-6" />
   ),
   Settings: () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-       <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="#10AEFF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-       <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="#10AEFF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    <img src="/icons/我/设置.png" alt="设置" className="w-6 h-6" />
   ),
   QrCode: () => (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -274,38 +176,19 @@ export const Icons = {
     </svg>
   ),
   Album: () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-       <rect x="2" y="4" width="20" height="16" rx="2" stroke="#10AEFF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-       <path d="M4 17L9 11L13 15L17 11L20 14" stroke="#10AEFF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    <img src="/icons/我/朋友圈.png" alt="朋友圈" className="w-6 h-6" />
   ),
   NewFriend: () => (
-     <div className="w-10 h-10 rounded-lg bg-[#FA9D3B] flex items-center justify-center text-white">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
-            <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-        </svg>
-     </div>
+     <img src="/icons/通讯录/新的朋友.png" alt="新的朋友" className="w-10 h-10 rounded-lg object-cover" />
   ),
   GroupChat: () => (
-    <div className="w-10 h-10 rounded-lg bg-[#07C160] flex items-center justify-center text-white">
-         <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
-            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
-         </svg>
-    </div>
+    <img src="/icons/通讯录/群聊.png" alt="群聊" className="w-10 h-10 rounded-lg object-cover" />
   ),
   Tags: () => (
-    <div className="w-10 h-10 rounded-lg bg-[#10AEFF] flex items-center justify-center text-white">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
-           <path d="M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16zM16 17H5V7h11l3.55 5L16 17z"/>
-        </svg>
-    </div>
+    <img src="/icons/通讯录/标签.png" alt="标签" className="w-10 h-10 rounded-lg object-cover" />
   ),
   Official: () => (
-     <div className="w-10 h-10 rounded-lg bg-[#10AEFF] flex items-center justify-center text-white">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
-           <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
-        </svg>
-     </div>
+     <img src="/icons/通讯录/公众号.png" alt="公众号" className="w-10 h-10 rounded-lg object-cover" />
   )
 };
 

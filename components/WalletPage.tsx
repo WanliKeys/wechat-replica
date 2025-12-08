@@ -11,51 +11,12 @@ interface WalletPageProps {
 
 // --- Local Icons for Wallet Page ---
 const WalletIcons = {
-  Money: () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="12" cy="12" r="10" stroke="#F7C325" strokeWidth="2" />
-      <path d="M8.5 8H15.5" stroke="#F7C325" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M8.5 16H15.5" stroke="#F7C325" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M12 8V16" stroke="#F7C325" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M12 11H10C9 11 8.5 11.5 8.5 12C8.5 12.5 9 13 10 13H14C15 13 15.5 13.5 15.5 14C15.5 14.5 15 15 14 15H12" stroke="#F7C325" strokeWidth="1.5" strokeLinecap="round"/>
-    </svg>
-  ),
-  Wealth: () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12 2L20 9L12 22L4 9L12 2Z" stroke="#F7C325" strokeWidth="2" strokeLinejoin="round"/>
-      <path d="M4 9H20" stroke="#F7C325" strokeWidth="1.5"/>
-      <path d="M12 9V2" stroke="#F7C325" strokeWidth="1.5"/>
-    </svg>
-  ),
-  Card: () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="2" y="5" width="20" height="14" rx="2" stroke="#10AEFF" strokeWidth="2"/>
-      <path d="M2 10H22" stroke="#10AEFF" strokeWidth="1.5"/>
-      <rect x="5" y="14" width="4" height="2" fill="#10AEFF"/>
-    </svg>
-  ),
-  Relative: () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12 6C12 6 16 2 20 6C23 9 20 13 12 19C4 13 1 9 4 6C8 2 12 6 12 6Z" stroke="#FA9D3B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M12 6V11" stroke="#FA9D3B" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M12 11H8" stroke="#FA9D3B" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M12 11H16" stroke="#FA9D3B" strokeWidth="1.5" strokeLinecap="round"/>
-    </svg>
-  ),
-  Score: () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12 2L20.66 7V17L12 22L3.34 17V7L12 2Z" stroke="#07C160" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M12 7V12L15 15" stroke="#07C160" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-      <circle cx="12" cy="12" r="3" stroke="#07C160" strokeWidth="1.5"/>
-    </svg>
-  ),
-  Help: () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M21 12C21 16.9706 16.9706 21 12 21C10.3 21 8.8 20.5 7.5 19.8L3 21L4.5 17C3.5 15.6 3 13.9 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#07C160" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M8 12H16" stroke="#07C160" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M15 9V12" stroke="#07C160" strokeWidth="1.5" strokeLinecap="round"/>
-    </svg>
-  )
+  Money: () => <img src="/icons/钱包/零钱.png" alt="零钱" className="w-6 h-6" />,
+  Wealth: () => <img src="/icons/钱包/零钱通.png" alt="零钱通" className="w-6 h-6" />,
+  Card: () => <img src="/icons/钱包/银行卡.png" alt="银行卡" className="w-6 h-6" />,
+  Relative: () => <img src="/icons/钱包/亲属卡.png" alt="亲属卡" className="w-6 h-6" />,
+  Score: () => <img src="/icons/钱包/支付分.png" alt="支付分" className="w-6 h-6" />,
+  Help: () => <img src="/icons/钱包/客服中心.png" alt="客服中心" className="w-6 h-6" />
 };
 
 const WalletPage: React.FC<WalletPageProps> = ({ onBack, balance, yieldRate, setYieldRate, onBillClick }) => {
@@ -124,11 +85,11 @@ const WalletPage: React.FC<WalletPageProps> = ({ onBack, balance, yieldRate, set
                   <div className="w-8 flex items-center justify-start shrink-0">
                     {item.icon}
                   </div>
-                  <div className={`flex-1 h-full flex items-center justify-between ${index !== group.length - 1 ? 'border-b-[0.5px] border-[#E5E5E5]' : ''}`}>
+                    <div className={`flex-1 h-full flex items-center justify-between ${index !== group.length - 1 ? 'border-b-[0.5px] border-[#E5E5E5]' : ''}`}>
                     <span className="text-[16px] text-[#191919]">{item.label}</span>
-                    <div className="flex items-center">
+                    <div className="flex items-center justify-center min-w-[96px]">
                        {item.rightText && (
-                         <span className="text-[15px] mr-2" style={{ color: item.rightTextColor || '#191919' }}>
+                         <span className="text-[15px] mr-2 text-center" style={{ color: item.rightTextColor || '#191919' }}>
                            {item.rightText}
                          </span>
                        )}

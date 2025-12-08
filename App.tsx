@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import TabBar from './components/TabBar';
 import TopBar from './components/TopBar';
 import ChatList from './components/ChatList';
@@ -27,10 +27,13 @@ const App: React.FC = () => {
   const [proofEmail, setProofEmail] = useState('');
   const [profileName, setProfileName] = useState('宁静');
   const [wechatId, setWechatId] = useState('dyrj-2');
+  const [profileAvatar, setProfileAvatar] = useState('https://images.unsplash.com/photo-1500964757637-c85e8a162699?w=200&h=200&fit=crop');
   
   // Chat List State to support adding new messages
   const [chatList, setChatList] = useState<ChatMessage[]>(CHATS);
   const [contactList, setContactList] = useState<Contact[]>(CONTACTS);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [pendingAvatarTarget, setPendingAvatarTarget] = useState<{ type: 'profile' | 'contact' | 'chat'; contactId?: string; chatId?: string } | null>(null);
 
   // SVG Data URI for WeChat Pay Icon (Green background, white bubble with green check)
   const wechatPayIcon = `data:image/svg+xml;base64,${btoa(
@@ -64,6 +67,9 @@ const App: React.FC = () => {
   };
 
   const handleEditChat = (chat: ChatMessage) => {
+    setPendingAvatarTarget({ type: 'chat', chatId: chat.id });
+    fileInputRef.current?.click();
+
     const name = window.prompt('编辑昵称', chat.name);
     if (name === null) return;
     const lastMessage = window.prompt('编辑聊天记录', chat.lastMessage ?? '');
@@ -84,18 +90,50 @@ const App: React.FC = () => {
   };
 
   const handleEditContact = (contact: Contact) => {
+    // Trigger file picker first to keep user gesture alive
+    setPendingAvatarTarget({ type: 'contact', contactId: contact.id });
+    fileInputRef.current?.click();
+
     const name = window.prompt('编辑联系人名称', contact.name);
     if (name === null) return;
     setContactList(prev => prev.map(item => (item.id === contact.id ? { ...item, name: name.trim() || item.name } : item)));
   };
 
   const handleEditProfile = () => {
+    // Trigger file picker first to keep user gesture alive
+    setPendingAvatarTarget({ type: 'profile' });
+    fileInputRef.current?.click();
+
     const nextName = window.prompt('编辑昵称', profileName);
     if (nextName === null) return;
     const nextWechatId = window.prompt('编辑微信号', wechatId);
     if (nextWechatId === null) return;
     setProfileName(nextName.trim() || profileName);
     setWechatId(nextWechatId.trim() || wechatId);
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !pendingAvatarTarget) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = typeof reader.result === 'string' ? reader.result : '';
+      if (!dataUrl) return;
+      if (pendingAvatarTarget.type === 'profile') {
+        setProfileAvatar(dataUrl);
+      } else if (pendingAvatarTarget.type === 'contact' && pendingAvatarTarget.contactId) {
+        setContactList(prev =>
+          prev.map(item => (item.id === pendingAvatarTarget.contactId ? { ...item, avatar: dataUrl } : item))
+        );
+      } else if (pendingAvatarTarget.type === 'chat' && pendingAvatarTarget.chatId) {
+        setChatList(prev =>
+          prev.map(item => (item.id === pendingAvatarTarget.chatId ? { ...item, avatar: dataUrl } : item))
+        );
+      }
+      setPendingAvatarTarget(null);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    };
+    reader.readAsDataURL(file);
   };
 
   const renderContent = () => {
@@ -108,7 +146,7 @@ const App: React.FC = () => {
         return <DiscoverList />;
       case 'me':
         // Pass navigation handler to Profile
-        return <Profile onNavigate={(page) => setSubPage(page)} name={profileName} wechatId={wechatId} onEditProfile={handleEditProfile} />;
+        return <Profile onNavigate={(page) => setSubPage(page)} name={profileName} wechatId={wechatId} avatar={profileAvatar} onEditProfile={handleEditProfile} />;
       default:
         return <ChatList chats={chatList} onChatClick={handleChatClick} onEditChat={handleEditChat} />;
     }
@@ -205,6 +243,13 @@ const App: React.FC = () => {
       </main>
 
       <TabBar activeTab={activeTab} onTabChange={setActiveTab} />
+      <input 
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={handleFileChange}
+      />
     </div>
   );
 };

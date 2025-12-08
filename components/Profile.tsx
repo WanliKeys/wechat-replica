@@ -6,9 +6,10 @@ interface ProfileProps {
   name: string;
   wechatId: string;
   onEditProfile?: () => void;
+  avatar?: string;
 }
 
-const Profile: React.FC<ProfileProps> = ({ onNavigate, name, wechatId, onEditProfile }) => {
+const Profile: React.FC<ProfileProps> = ({ onNavigate, name, wechatId, onEditProfile, avatar }) => {
   const longPressTimeout = useRef<number | null>(null);
 
   const startLongPress = () => {
@@ -44,7 +45,7 @@ const Profile: React.FC<ProfileProps> = ({ onNavigate, name, wechatId, onEditPro
          {/* Avatar */}
          <div className="mr-5 shrink-0 pt-1">
             <img 
-               src="https://images.unsplash.com/photo-1500964757637-c85e8a162699?w=200&h=200&fit=crop" 
+               src={avatar || 'https://images.unsplash.com/photo-1500964757637-c85e8a162699?w=200&h=200&fit=crop'} 
                alt="Avatar" 
                className="w-16 h-16 rounded-[8px] object-cover bg-gray-200" 
             />

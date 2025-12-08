@@ -1,5 +1,5 @@
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { CameraPreview } from '@capacitor-community/camera-preview';
 
 interface FaceScanningPageProps {
@@ -11,6 +11,7 @@ const FaceScanningPage: React.FC<FaceScanningPageProps> = ({ onScanComplete }) =
   const cameraContainerRef = useRef<HTMLDivElement | null>(null);
   const startedRef = useRef(false);
   const timerRef = useRef<number | null>(null);
+  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
     let stream: MediaStream | null = null;
@@ -26,39 +27,45 @@ const FaceScanningPage: React.FC<FaceScanningPageProps> = ({ onScanComplete }) =
 
     const startCamera = async () => {
       try {
-        if (cameraContainerRef.current) {
-          const rect = cameraContainerRef.current.getBoundingClientRect();
-          await CameraPreview.start({
-            position: 'front',
-            disableAudio: true,
-            width: Math.floor(rect.width),
-            height: Math.floor(rect.height),
-            x: Math.floor(rect.left),
-            y: Math.floor(rect.top),
-            toBack: false,
-          });
-          startCountdown();
-        } else {
-          await CameraPreview.start({
-            position: 'front',
-            disableAudio: true,
-            toBack: false,
-          });
-          startCountdown();
+        // Prefer in-webview video so we can mask it to a circle.
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user' },
+          audio: false,
+        });
+        if (videoRef.current && !cancelled) {
+          videoRef.current.srcObject = stream;
+          // Ensure inline muted playback to avoid overlay.
+          videoRef.current.muted = true;
+          videoRef.current.playsInline = true;
+          await videoRef.current.play().catch(() => {});
         }
-      } catch (err) {
+        startCountdown();
+        return;
+      } catch (innerErr) {
+        // Fall back to native CameraPreview overlay if getUserMedia fails.
         try {
-          stream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: 'user' },
-            audio: false,
-          });
-          if (videoRef.current && !cancelled) {
-            videoRef.current.srcObject = stream;
-            await videoRef.current.play().catch(() => {});
+          if (cameraContainerRef.current) {
+            const rect = cameraContainerRef.current.getBoundingClientRect();
+            await CameraPreview.start({
+              position: 'front',
+              disableAudio: true,
+              width: Math.floor(rect.width),
+              height: Math.floor(rect.height),
+              x: Math.floor(rect.left),
+              y: Math.floor(rect.top),
+              toBack: false,
+            });
+            startCountdown();
+          } else {
+            await CameraPreview.start({
+              position: 'front',
+              disableAudio: true,
+              toBack: false,
+            });
+            startCountdown();
           }
-          startCountdown();
-        } catch (innerErr) {
-          console.error('camera error', innerErr);
+        } catch (fallbackErr) {
+          console.error('camera error', fallbackErr);
         }
       }
     };
@@ -76,6 +83,22 @@ const FaceScanningPage: React.FC<FaceScanningPageProps> = ({ onScanComplete }) =
       }
     };
   }, [onScanComplete]);
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+
+    const handlePlaying = () => setVideoReady(true);
+    const handleLoaded = () => setVideoReady(true);
+
+    vid.addEventListener('playing', handlePlaying);
+    vid.addEventListener('loadeddata', handleLoaded);
+
+    return () => {
+      vid.removeEventListener('playing', handlePlaying);
+      vid.removeEventListener('loadeddata', handleLoaded);
+    };
+  }, []);
 
   return (
     <div className="fixed inset-0 bg-white z-[190] flex flex-col items-center pt-24">
@@ -99,6 +122,7 @@ const FaceScanningPage: React.FC<FaceScanningPageProps> = ({ onScanComplete }) =
           autoPlay
           muted
           playsInline
+          style={{ opacity: videoReady ? 1 : 0 }}
         />
       </div>
     </div>

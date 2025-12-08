@@ -175,13 +175,15 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ onBack, balance, setBalance
              >
                  <WalletIcon />
                  <span className="text-white text-[16px] mt-2 font-medium tracking-wide">钱包</span>
-                 <div className="flex items-center text-white text-[12px] opacity-70 mt-0.5" onClick={e => e.stopPropagation()}>
-                    <span>¥</span>
+                 <div className="flex items-center justify-center text-white text-[12px] opacity-80 mt-0.5" onClick={e => e.stopPropagation()}>
                     <input 
                         type="text" 
-                        value={balance}
-                        onChange={(e) => setBalance(e.target.value)}
-                        className="bg-transparent border-none outline-none text-white w-16 ml-0.5 text-left p-0"
+                        value={`¥${balance}`}
+                        onChange={(e) => {
+                          const raw = e.target.value.replace(/[^0-9.]/g, '');
+                          setBalance(raw);
+                        }}
+                        className="bg-transparent border-none outline-none text-white w-24 text-center p-0"
                     />
                  </div>
              </div>
